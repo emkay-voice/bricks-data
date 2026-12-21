@@ -47,7 +47,7 @@ jobs:
         id: check
         run: |
           new=$(python -c "import json;print(json.load(open('site/version.json'))['source'])")
-          old=$(curl -sf https://emkay-voice.github.io/bricks-data/version.json \
+          old=$(curl -sf https://emkay.ai/bricks-data/version.json \
                 | python -c "import json,sys;print(json.load(sys.stdin).get('source',''))" || true)
           if [ "$new" = "$old" ] && [ "${{ github.event_name }}" = "schedule" ]; then
             echo "Rebrickable has nothing new – nothing to publish."

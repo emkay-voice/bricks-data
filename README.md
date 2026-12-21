@@ -24,7 +24,19 @@ fetches just the one part or set it was asked about, and keeps it on the device.
 | `index.json` | a small search index: kind, size and colour → parts |
 | `version.json` | when the data was built |
 
-Published on GitHub Pages: `https://emkay-voice.github.io/bricks-data/`.
+Published on GitHub Pages: `https://emkay.ai/bricks-data/`.
+
+## How it's built
+
+[`tools/build.py`](https://github.com/emkay-voice/bricks-data/blob/main/tools/build.py) turns
+Rebrickable's CSV files into the files above – about 110,000 small files, built in half a minute.
+[The workflow](https://github.com/emkay-voice/bricks-data/blob/main/.github/workflows/build.yml)
+runs it every Monday night and only publishes when Rebrickable has changed something
+(`version.json` keeps a hash of what was built from). To try it yourself:
+
+```sh
+python tools/build.py <folder with Rebrickable's .csv.gz files> site
+```
 
 ## Used by
 
