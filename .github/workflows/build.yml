@@ -1,0 +1,73 @@
+name: Build the data
+
+# Every Monday night, by hand, and on every push to main.
+# Tests run first; the weekly run only publishes when Rebrickable has
+# changed something since last time.
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest && pytest -q
+
+      - name: Fetch Rebrickable's downloads
+        run: |
+          mkdir csv
+          for f in colors themes part_categories parts sets minifigs inventories \
+                   inventory_parts inventory_minifigs inventory_sets elements; do
+            curl -sfL -A "emkay-voice bricks-data (https://github.com/emkay-voice/bricks-data)" \
+              -o csv/$f.csv.gz https://cdn.rebrickable.com/media/downloads/$f.csv.gz
+          done
+
+      - name: Build
+        run: python tools/build.py csv site
+
+      - name: Anything new?
+        id: check
+        run: |
+          new=$(python -c "import json;print(json.load(open('site/version.json'))['source'])")
+          old=$(curl -sf https://emkay-voice.github.io/bricks-data/version.json \
+                | python -c "import json,sys;print(json.load(sys.stdin).get('source',''))" || true)
+          if [ "$new" = "$old" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "Rebrickable has nothing new – nothing to publish."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.check.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
