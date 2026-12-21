@@ -75,7 +75,7 @@ def test_index_leaves_out_prints_and_stickers(tmp_path):
     index = load(out, "index.json")
     assert [row[0] for row in index] == ["3001"]
     assert index[0][3] == "2 x 4" and index[0][4] == 3 and index[0][5] == [4, 15]
-    assert load(out, "set-index.json")[0] == ["1-1", "Small house", 2020, 2]
+    assert load(out, "set-index.json")[0] == ["1-1", "Small house", 2020, 2, 5]
     assert [c["id"] for c in load(out, "colors.json")] == [4, 15]
 
 

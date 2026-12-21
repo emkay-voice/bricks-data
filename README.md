@@ -22,6 +22,7 @@ fetches just the one part or set it was asked about, and keeps it on the device.
 | `sets/<set>.json` | name, year, theme, picture, number of parts, the parts list |
 | `colors.json`, `categories.json`, `themes.json` | the lists everything points to |
 | `index.json` | a small search index: kind, size and colour → parts |
+| `set-index.json` | every set's number, name, year, theme and number of parts |
 | `version.json` | when the data was built |
 
 Published on GitHub Pages: `https://emkay.ai/bricks-data/`.

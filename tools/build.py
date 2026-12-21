@@ -142,9 +142,10 @@ def build(src, out):
     index.sort(key=lambda x: (-x[4], x[0]))
     write(out / "index.json", index)
 
-    # The set index: number, name, year, theme – for "the Apollo lander".
+    # The set index: number, name, year, theme and number of parts – for "the Apollo
+    # lander", and for weighing which sets you can (almost) build.
     write(out / "set-index.json", sorted(
-        [n, r["name"], int(r["year"]), int(r["theme_id"])] for n, r in sets.items()))
+        [n, r["name"], int(r["year"]), int(r["theme_id"]), int(r["num_parts"])] for n, r in sets.items()))
 
     write(out / "version.json", {
         "built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
