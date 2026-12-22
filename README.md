@@ -1,4 +1,4 @@
-# Bricks data
+# <img src='https://raw.githubusercontent.com/emkay-voice/design/main/icons/data-bricks.png' card_color='#37474F' width='50' height='50' style='vertical-align:bottom'/> Bricks data
 
 > **Concept** – an idea being tried out: built, but not yet used day to day.
 > It may change a lot, or be dropped. Not in the Emkay store yet.
